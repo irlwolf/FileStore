@@ -1,39 +1,40 @@
+import os
 import logging
 from logging.handlers import RotatingFileHandler
 
 # Bot Configuration
 LOG_FILE_NAME = "bot.log"
-PORT = '5010'
-OWNER_ID = ""
+PORT = os.environ.get("PORT", "5010")
+OWNER_ID = int(os.environ.get("OWNER_ID", "0"))
 
 MSG_EFFECT = 5046509860389126442
 
-SHORT_URL = "" # shortner url 
-SHORT_API = "" 
-SHORT_TUT = ""
+SHORT_URL = os.environ.get("SHORT_URL", "")  # shortner url
+SHORT_API = os.environ.get("SHORT_API", "")
+SHORT_TUT = os.environ.get("SHORT_TUT", "")
 
 # Bot Configuration
-SESSION = "yato"
-TOKEN = "642712"
-API_ID = ""
-API_HASH = ""
-WORKERS = 5
+SESSION = os.environ.get("SESSION", "yato")
+TOKEN = os.environ.get("TOKEN", "")
+API_ID = int(os.environ.get("API_ID", "0"))
+API_HASH = os.environ.get("API_HASH", "")
+WORKERS = int(os.environ.get("WORKERS", "5"))
 
-DB_URI = ""
-DB_NAME = ""
+DB_URI = os.environ.get("DB_URI", "")
+DB_NAME = os.environ.get("DB_NAME", "")
 
-FSUBS = [[0, True, 10]] # Force Subscription Channels [channel_id, request_enabled, timer_in_minutes]
+FSUBS = [[0, True, 10]]  # Force Subscription Channels [channel_id, request_enabled, timer_in_minutes]
 # Database Channel (Primary)
-DB_CHANNEL =-1002494287255    # just put channel id dont add ""
+DB_CHANNEL = int(os.environ.get("DB_CHANNEL", "-1002494287255"))  # just put channel id dont add ""
 # Multiple Database Channels (can be set via bot settings)
 # DB_CHANNELS = {
 #     "-1002595092736": {"name": "Primary DB", "is_primary": True, "is_active": True},
 #     "-1001234567890": {"name": "Secondary DB", "is_primary": False, "is_active": True}
 # }
 # Auto Delete Timer (seconds)
-AUTO_DEL = 300
+AUTO_DEL = int(os.environ.get("AUTO_DEL", "300"))
 # Admin IDs
-ADMINS = [, ]
+ADMINS = [int(x) for x in os.environ.get("ADMINS", "").split() if x.isdigit()]
 # Bot Settings
 DISABLE_BTN = True
 PROTECT = True
