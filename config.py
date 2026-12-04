@@ -65,4 +65,4 @@ def LOGGER(name: str, client_name: str) -> logging.Logger:
     logger.addHandler(file_handler)
     logger.addHandler(stream_handler)
 
-    return logger find the syntax errors
+    return logger
